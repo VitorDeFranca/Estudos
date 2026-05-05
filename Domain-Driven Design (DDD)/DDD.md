@@ -299,7 +299,10 @@ Age como um intermediário entre a apresentação do programa e suas lógicas de
 * **Camada de Acesso à Dados**
 Camada que fornece acesso aos mecanismos de persistência e que também é responsável pela integração com provedores externos necessários para implementar a funcionalidade do programa. Liga o modelo de domínio à bancos de dados, filas, APIs, armazenamento de objetos, etc.
 
+As camadas são integradas em um modelo de comunicação de cima para baixo. Cada uma depende apenas da camada diretamente abaixo, o que traz ao sistema um certo desacoplamento e divisão de responsabilidades mas também uma dependência da Camada de Acesso à Dados para a camada de Lógica de Negócio. Essa dependência atende sistemas que tem sua lógica de negócio implementada com o padrão script de transação ou o padrão do registro ativo, entretanto para implementações com modelo de domínio e modelo de domínio orientado a eventos é recomendado outras arquiteturas que tornassem o modelo de domínio completamente desassociado da infraestrutura.
+
 **Arquitetura de Portas e Adaptadores**
+Semelhantes, a arquitetura de portas e adaptadores resolve falhas da arquitetura em camadas, aplicando o Princípio da Inversão de Dependências. Ele estabelece que módulos de alto nível (que implementam lógica de negócio) não devem depender de módulos de baixo nível (infraestrutura).
 
 **CQRS**
 
